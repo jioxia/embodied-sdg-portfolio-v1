@@ -4,15 +4,17 @@ import argparse
 import logging
 import sys
 from pathlib import Path
+_ROOT = Path(__file__).resolve().parent.parent
 
 # 允许python python/generate.py直接运行
-sys.path.append(str(Path(__file__).resolve().parent))
+sys.path.append(str(_ROOT))
 
 from io_utils import save_episodes, ensure_dir
 from pipeline import build_episodes
+from src.sim.scene import list_scenes, load_scene # 领域库
 
 # 与src/sim/scene.py的注册表保持一致
-SCENE_CHOICES = ["pick_cube", "stack_blocks"]
+SCENE_CHOICES = list_scenes()
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
@@ -29,7 +31,7 @@ def parse_args() -> argparse.Namespace:
         "--output", default="outputs", type=Path, help="输出目录",
     )
     parser.add_argument(
-        "--seed", default=None, type=int, help="随机种子",
+        "--seed", default=42, type=int, help="随机种子",
     )
     parser.add_argument(
         "--urdf", type=Path, default=None, help="可选, URDF文件路径(有C++文件模块时解析joints)",
@@ -56,10 +58,10 @@ def main() -> int:
         )
         written = save_episodes(episodes, output_dir)
     except OSError as e:
-        logging.error(f"写文件失败:{e}")
+        logging.exception(f"写文件失败:{e}")
         return 1
     except Exception as e:
-        logging.error(f"生成失败:{e}")
+        logging.exception(f"生成失败:{e}")
         return 1
     
     print(f"已生成{len(written)}个episode到{output_dir.resolve()}")
