@@ -17,6 +17,10 @@ embodied-sdg-portfolio/
 │   ├── generate.py             # argparse 入口
 │   ├── pipeline.py             # 调度逻辑
 │   └── io_utils.py             # json + pathlib
+|   |__ src/
+|       |__ sim/scene.py	# 加载真实场景配置的领域库
+|       |__ randomizer/randomization.py	# 加载域随机化的领域库
+|
 ├── configs/
 │   └── scenes.yaml
 ├── outputs/
