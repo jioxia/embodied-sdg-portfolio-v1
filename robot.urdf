@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<robot name="simple_arm">
+  <link name="base_link"/>
+  <link name="shoulder_link"/>
+  <link name="elbow_link"/>
+  <link name="wrist_link"/>
+
+  <joint name="shoulder_pan_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="shoulder_link"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+
+  <joint name="elbow_joint" type="revolute">
+    <parent link="shoulder_link"/>
+    <child link="elbow_link"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <joint name="wrist_joint" type="fixed">
+    <parent link="elbow_link"/>
+    <child link="wrist_link"/>
+  </joint>
+</robot>

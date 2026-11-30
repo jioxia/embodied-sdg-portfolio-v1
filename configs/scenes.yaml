@@ -1,0 +1,7 @@
+scenes:
+  pick_cube:
+    robot_model: panda
+    description: 单方块抓取任务
+  stack_blocks:
+    robot_model: panda
+    description: 双方块堆叠任务
