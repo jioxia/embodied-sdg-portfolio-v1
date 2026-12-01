@@ -26,6 +26,6 @@ embodied-sdg-portfolio/
 │       └── randomizer/randomization.py  # 加载域随机化的领域库
 ├── configs/
 │   └── scenes.yaml
-├── outputs/
+├── robot_urdf                  # 样本数据
 └── requirements.in
 ```
