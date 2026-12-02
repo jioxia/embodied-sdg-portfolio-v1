@@ -1,7 +1,10 @@
 #include <pybind11/pybind11.h>  // pybind11的核心头
 #include <pybind11/stl.h>   // 让std::string/std::vector 自动转Python类型
+#include <pybind11/stl/filesystem.h>
 #include "../include/joint.h"  // myself C++类
 #include "../include/urdf_parser.h"    // myself C++类
+
+#include "../include/urdf_scanner.h"
 
 namespace py = pybind11;    // 别名
 
@@ -36,4 +39,9 @@ PYBIND11_MODULE(robot_core_py, m) {  // 模块名 robot_core_py，Python里impor
 
         m.def("parse_urdf", &parseURDF, py::arg("filename"));
         m.def("read_lines", &readLines, py::arg("filename"));
+
+        m.def("scan_directory", &urdf_scanner::scan_directory,
+        "Scan a directory for URDF files and return parsed joints");
+        m.def("list_urdf_files", &urdf_scanner::list_urdf_files,
+        "List all .urdf files in a directory");
 }
